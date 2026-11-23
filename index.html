@@ -249,9 +249,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
             <input type="text" id="pendientePeticion" class="input-field lc-num" placeholder="Petición" inputmode="numeric" onkeydown="if(event.key==='Enter')handlePendienteEnter()" />
             <div class="flex gap-2">
-              <select id="pendienteExamen" class="select-field flex-1" onchange="checkCustomPendienteExamen(this)" onkeydown="if(event.key==='Enter')handlePendienteExamenEnter()">
-                <option value="">Examen</option>
-              </select>
+              <div class="fuzzy-wrapper flex-1 min-w-0">
+                <input type="text" class="fuzzy-input" id="pendienteExamen"
+                  placeholder="Buscar examen..." autocomplete="off" />
+                <div class="fuzzy-dropdown" id="dropPendiente"></div>
+              </div>
               <button class="btn btn-outline" type="button" onclick="addPendienteExamenPill()" title="Añadir otro examen a esta petición"><svg class="ic"><use href="#i-plus" /></svg>Examen</button>
             </div>
           </div>

@@ -50,8 +50,9 @@ document.addEventListener("DOMContentLoaded", () => {
   loadTheme();
   loadChatNick();
   autoDetectarDia();
-  initFuzzy("fuzzyAgregar", "dropAgregar");
-  initFuzzy("fuzzyEliminar", "dropEliminar");
+  initFuzzy("fuzzyAgregar", "dropAgregar", () => addExamFromFuzzy("agregar"));
+  initFuzzy("fuzzyEliminar", "dropEliminar", () => addExamFromFuzzy("eliminar"));
+  initFuzzy("pendienteExamen", "dropPendiente", handlePendienteExamenEnter);
   setupInputValidations();
   cargarDatos(true);
   iniciarPolling();
@@ -163,16 +164,18 @@ function formatFecha(f) {
 }
 
 // ===================== FUZZY SEARCH =====================
-function initFuzzy(inputId, dropId) {
+function initFuzzy(inputId, dropId, onEnter) {
   const inp = document.getElementById(inputId);
   const drop = document.getElementById(dropId);
+  if (!inp || !drop) return;
   inp.addEventListener("input", () => { renderFuzzyResults(inp, drop); });
   inp.addEventListener("focus", () => { renderFuzzyResults(inp, drop); });
   inp.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
-      const highlighted = drop.querySelector(".highlighted");
+      e.preventDefault();
+      const highlighted = drop.classList.contains("open") ? drop.querySelector(".highlighted") : null;
       if (highlighted) { inp.value = highlighted.dataset.val; drop.classList.remove("open"); }
-      else { addExamFromFuzzy(inputId === "fuzzyAgregar" ? "agregar" : "eliminar"); }
+      else if (onEnter) { onEnter(); }
     } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault(); navigateFuzzy(drop, e.key === "ArrowDown" ? 1 : -1);
     } else if (e.key === "Escape") { drop.classList.remove("open"); }
@@ -409,18 +412,6 @@ function poblarMuestraExamenes() {
     l.forEach(e => { const o = document.createElement("option"); o.value = e; o.textContent = e; selM.appendChild(o); });
     selM.value = cv;
   }
-
-  const selP = document.getElementById("pendienteExamen");
-  if (selP) {
-    const cvP = selP.value;
-    while (selP.options.length > 1) selP.remove(1);
-    const oCustom = document.createElement("option");
-    oCustom.value = "__custom__";
-    oCustom.textContent = "✎ Escribir otro examen…";
-    selP.appendChild(oCustom);
-    l.forEach(e => { const o = document.createElement("option"); o.value = e; o.textContent = e; selP.appendChild(o); });
-    selP.value = cvP;
-  }
 }
 
 // ===================== ERRORES =====================
@@ -534,36 +525,30 @@ function renderMuestras() {
 }
 
 // ===================== PENDIENTES DEL DÍA =====================
-function checkCustomPendienteExamen(sel) {
-  if (sel.value === "__custom__") {
-    const val = prompt("Ingresa el nombre del examen:");
-    if (val && val.trim()) {
-      addCustomExamToPendiente(val.trim().toUpperCase());
-    }
-    sel.value = "";
-  }
-}
-
-function addCustomExamToPendiente(name) {
-  if (!name) return;
-  if (!examenesPendientes.includes(name)) {
-    examenesPendientes.push(name);
-    renderPendienteExamenPills();
-  }
+function resolvePendienteExamenValue(rawVal) {
+  const val = (rawVal || "").trim().toUpperCase();
+  if (!val) return "";
+  const lista = getExamenes();
+  return lista.find(e => e === val) || lista.find(e => e.startsWith(val)) || val;
 }
 
 function addPendienteExamenPill() {
-  const sel = document.getElementById("pendienteExamen");
-  const val = sel.value;
-  if (!val || val === "__custom__") {
-    showToast("Selecciona un examen", "error");
+  const inp = document.getElementById("pendienteExamen");
+  const val = resolvePendienteExamenValue(inp ? inp.value : "");
+  if (!val) {
+    showToast("Selecciona o escribe un examen", "error");
+    if (inp) inp.focus();
     return;
   }
-  if (!examenesPendientes.includes(val)) {
-    examenesPendientes.push(val);
-    renderPendienteExamenPills();
+  if (examenesPendientes.includes(val)) {
+    showToast("Ya está en la lista", "info");
+    return;
   }
-  sel.value = "";
+  examenesPendientes.push(val);
+  inp.value = "";
+  const drop = document.getElementById("dropPendiente");
+  if (drop) drop.classList.remove("open");
+  renderPendienteExamenPills();
 }
 
 function removePendienteExamenPill(ex) {
@@ -584,7 +569,7 @@ function renderPendienteExamenPills() {
 
 function handlePendienteEnter() {
   const p = document.getElementById("pendientePeticion").value.trim();
-  const e = document.getElementById("pendienteExamen").value;
+  const e = document.getElementById("pendienteExamen").value.trim();
   if (!p) {
     showToast("Ingresa N° Petición", "error");
     return;
@@ -597,19 +582,18 @@ function handlePendienteEnter() {
 }
 
 function handlePendienteExamenEnter() {
-  const sel = document.getElementById("pendienteExamen");
-  const e = sel.value;
-  if (e && e !== "__custom__") {
+  const inp = document.getElementById("pendienteExamen");
+  const drop = document.getElementById("dropPendiente");
+  if (drop) drop.classList.remove("open");
+  if (inp && inp.value.trim()) {
     addPendienteExamenPill();
-    document.getElementById("pendienteComentario").focus();
-  } else {
-    document.getElementById("pendienteComentario").focus();
   }
+  document.getElementById("pendienteComentario").focus();
 }
 
 function addPendiente() {
   const p = document.getElementById("pendientePeticion").value.trim();
-  const selEx = document.getElementById("pendienteExamen").value;
+  const selEx = resolvePendienteExamenValue(document.getElementById("pendienteExamen").value);
   const com = document.getElementById("pendienteComentario").value.trim();
 
   if (!p) {
@@ -619,7 +603,7 @@ function addPendiente() {
   }
 
   let exams = [...examenesPendientes];
-  if (selEx && selEx !== "__custom__" && !exams.includes(selEx)) {
+  if (selEx && !exams.includes(selEx)) {
     exams.push(selEx);
   }
 
@@ -652,6 +636,8 @@ function addPendiente() {
 
   document.getElementById("pendientePeticion").value = "";
   document.getElementById("pendienteExamen").value = "";
+  const dropP = document.getElementById("dropPendiente");
+  if (dropP) dropP.classList.remove("open");
   document.getElementById("pendienteComentario").value = "";
   examenesPendientes = [];
   renderPendienteExamenPills();
