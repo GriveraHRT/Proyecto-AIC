@@ -1,490 +1,101 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="dark" data-look="expresivo">
-
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LabControl - Gestión de Laboratorio Clínico</title>
-  <meta name="description" content="Sistema de gestión interna para laboratorio clínico." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23e6e0fa' d='M7 2h2v4H7zM6 6h4v1H6zM5 7h6v1H5zM4 8h8v1H4z'/%3E%3Cpath fill='%236d3df5' d='M4 9h8v1H4zM3 10h10v2H3zM2 12h12v2H2z'/%3E%3Cpath fill='%231a1530' d='M5 1h6v1H5zM6 2h1v4H6zM9 2h1v4H9zM5 6h1v1H5zM10 6h1v1h-1zM4 7h1v1H4zM11 7h1v1h-1zM3 8h1v2H3zM12 8h1v2h-1zM2 10h1v2H2zM13 10h1v2h-1zM1 12h1v2H1zM14 12h1v2h-1zM1 14h14v1H1z'/%3E%3C/svg%3E">
-
-  <!-- Aplicar tema e intro antes de pintar (evita parpadeo) -->
+  <title>LabControl se trasladó</title>
+  <meta http-equiv="refresh" content="5;url=https://script.google.com/a/macros/hospitaldetalca.cl/s/AKfycbyWa2AfH_CPXKD9vQaXNyWiG8GXxQXik17X2qVichY-DhB_azydeAwRQcz2WxNxpqLF/exec" />
+  <style>
+    :root {
+      --bg: #f4f2fb;
+      --surface: #ffffff;
+      --border: #e2ddf2;
+      --text: #1a1530;
+      --muted: #4e4766;
+      --accent: #6d3df5;
+      --accent-hover: #5a2be0;
+      --accent-ink: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0a14;
+        --surface: #15131f;
+        --border: #2a2642;
+        --text: #eceaf6;
+        --muted: #a9a3c4;
+        --accent: #a68bff;
+        --accent-hover: #bba5ff;
+        --accent-ink: #0b0a14;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      width: min(520px, 100%);
+      padding: 32px 28px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(26, 21, 48, 0.14);
+      text-align: center;
+    }
+    h1 { margin: 12px 0 10px; font-size: 1.5rem; letter-spacing: -0.02em; }
+    p { margin: 0 0 16px; color: var(--muted); line-height: 1.5; }
+    .btn {
+      display: inline-block;
+      margin: 8px 0 18px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .note {
+      font-size: 0.875rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div style="font-size: 2.25rem;" aria-hidden="true">🧪</div>
+    <h1>LabControl se trasladó a su nueva dirección oficial</h1>
+    <p>Para formalizar el sistema bajo la cuenta institucional del laboratorio, esta página antigua fue desactivada.</p>
+    <a class="btn" href="https://script.google.com/a/macros/hospitaldetalca.cl/s/AKfycbyWa2AfH_CPXKD9vQaXNyWiG8GXxQXik17X2qVichY-DhB_azydeAwRQcz2WxNxpqLF/exec">Ir al nuevo LabControl</a>
+    <p class="note">
+      Serás redirigido automáticamente en <strong id="count">5</strong> segundos.<br />
+      Recuerda actualizar el marcador de tu navegador con la nueva dirección.
+    </p>
+  </main>
   <script>
     (function () {
-      var d = document.documentElement, p = new URLSearchParams(location.search);
-      var th = localStorage.getItem("labcontrol_theme");
-      if (th === "light" || th === "dark") d.setAttribute("data-theme", th);
-      try {
-        if (p.has("nointro") || sessionStorage.getItem("lc_intro")) d.classList.add("no-intro");
-        else sessionStorage.setItem("lc_intro", "1");
-      } catch (e) { d.classList.add("no-intro"); }
-      // La intro se puede omitir desde el primer instante (clic, toque o tecla)
-      var skip = function () { d.classList.add("no-intro"); document.removeEventListener("keydown", skip, true); document.removeEventListener("pointerdown", skip, true); };
-      if (!d.classList.contains("no-intro")) { document.addEventListener("keydown", skip, true); document.addEventListener("pointerdown", skip, true); }
+      var target = "https://script.google.com/a/macros/hospitaldetalca.cl/s/AKfycbyWa2AfH_CPXKD9vQaXNyWiG8GXxQXik17X2qVichY-DhB_azydeAwRQcz2WxNxpqLF/exec";
+      var secs = 5;
+      var el = document.getElementById("count");
+      var timer = setInterval(function () {
+        secs--;
+        if (el && secs >= 0) el.textContent = String(secs);
+        if (secs <= 0) {
+          clearInterval(timer);
+          window.location.replace(target);
+        }
+      }, 1000);
     })();
   </script>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <script>
-    tailwind.config = { corePlugins: { preflight: true }, theme: { extend: { fontFamily: { sans: ['var(--font-ui)', 'system-ui', 'sans-serif'] } } } }
-  </script>
-  <link rel="stylesheet" href="ui/look-expresivo.css?v=20261118" />
-  <link rel="stylesheet" href="ui/base.css?v=20261118" />
-  <link rel="stylesheet" href="ui/motion.css?v=20261118" />
-</head>
-
-<body>
-
-  <!-- ===== SPRITE DE ICONOS (set propio, trazo 1.75 / grid 24) ===== -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="i-errores" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="M9 10.5h6M12 7.5v6"/><path d="M9 17h6"/></symbol>
-    <symbol id="i-pizarra" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9.2A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.8L14 9V3"/><path d="M7.5 15h9"/></symbol>
-    <symbol id="i-centros" viewBox="0 0 24 24"><path d="M4 21V8.5L12 4l8 4.5V21"/><path d="M2.5 21h19"/><path d="M12 9v5M9.5 11.5h5"/><path d="M10 21v-3.5h4V21"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H9l-5 4z"/></symbol>
-    <symbol id="i-stats" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><rect x="5" y="12" width="3" height="6" rx="1"/><rect x="10.5" y="8" width="3" height="10" rx="1"/><rect x="16" y="4" width="3" height="14" rx="1"/></symbol>
-    <symbol id="i-admin" viewBox="0 0 24 24"><path d="M4 7h9.5M18.5 7H20M4 17h3.5M12.5 17H20"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 3.5h4M6 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5L18 7"/><path d="M10 11v6M14 11v6"/></symbol>
-    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.5 4.5L12 6l2.5-1.5M9.5 19.5L12 18l2.5 1.5"/></symbol>
-    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
-    <symbol id="i-curve" viewBox="0 0 24 24"><path d="M3 20.5h18"/><path d="M4 17c3 0 3-10 6-10s3 7 5 7 2-4 5-4"/></symbol>
-    <symbol id="i-siren" viewBox="0 0 24 24"><path d="M6.5 18v-5a5.5 5.5 0 0 1 11 0v5"/><path d="M4 18h16v3H4z"/><path d="M12 2.5V4M4.5 5.5l1 1M19.5 5.5l-1 1"/><path d="M12 13v2"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 5 3 3v2H7v-2l3-3z"/><path d="M12 13v8"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 14v5M14 16.5h5"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6l1.2 1.2L7.5 5M4 12l1.2 1.2L7.5 11"/><circle cx="5.5" cy="18" r="1"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
-    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
-    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.6.8-4 3.9.9 5.5L12 16.6l-4.9 2.6.9-5.5-4-3.9 5.6-.8z"/></symbol>
-    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol>
-  </svg>
-
-  <!-- ===== INTRO (CSS puro, máx 1,5 s, omitible, 1 vez por sesión) ===== -->
-  <div id="lcIntro" class="lc-intro" aria-hidden="true">
-    <div class="lc-intro-inner">
-      <span class="lc-intro-logo px-logo" data-state="intro"><svg class="px-flask" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><g class="px-glass"><rect x="7" y="2" width="2" height="1"/><rect x="7" y="3" width="2" height="1"/><rect x="7" y="4" width="2" height="1"/><rect x="7" y="5" width="2" height="1"/><rect x="6" y="6" width="4" height="1"/><rect x="5" y="7" width="6" height="1"/><rect x="4" y="8" width="8" height="1"/></g><g class="px-shine"><rect x="7" y="2" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/></g><g class="px-liquid"><rect x="4" y="9" width="8" height="1"/><rect x="3" y="10" width="10" height="1"/><rect x="3" y="11" width="10" height="1"/><rect x="2" y="12" width="12" height="1"/><rect x="2" y="13" width="12" height="1"/></g><g class="px-liquid-hi"><rect x="4" y="11" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/></g><g class="px-wave px-wave-a"><rect x="5" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/></g><g class="px-wave px-wave-b"><rect x="7" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/></g><g class="px-bubble px-b1"><rect x="6" y="13" width="1" height="1"/></g><g class="px-bubble px-b2"><rect x="10" y="12" width="1" height="1"/></g><g class="px-bubble px-b3"><rect x="8" y="13" width="1" height="1"/></g><g class="px-outline"><rect x="5" y="1" width="6" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="1" y="14" width="14" height="1"/></g><g class="px-spark"><rect x="13" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/></g><g class="px-spark px-spark-2"><rect x="2" y="5" width="1" height="1"/></g></svg></span>
-      <span class="lc-intro-word">LabControl</span>
-      <svg class="lc-intro-ecg" viewBox="0 0 120 20" aria-hidden="true"><path d="M0 10h46l4-7 6 14 5-11 3 4h56"/></svg>
-    </div>
-  </div>
-
-  <div id="savingBadge" class="saving-badge">
-    <div class="mini-spinner"></div> Guardando...
-  </div>
-
-  <header class="lc-header">
-    <div class="lc-header-row max-w-7xl mx-auto">
-      <div class="lc-brand">
-        <span class="lc-logo px-logo" id="lcLogo" data-state="idle" title="LabControl"><svg class="px-flask" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><g class="px-glass"><rect x="7" y="2" width="2" height="1"/><rect x="7" y="3" width="2" height="1"/><rect x="7" y="4" width="2" height="1"/><rect x="7" y="5" width="2" height="1"/><rect x="6" y="6" width="4" height="1"/><rect x="5" y="7" width="6" height="1"/><rect x="4" y="8" width="8" height="1"/></g><g class="px-shine"><rect x="7" y="2" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/></g><g class="px-liquid"><rect x="4" y="9" width="8" height="1"/><rect x="3" y="10" width="10" height="1"/><rect x="3" y="11" width="10" height="1"/><rect x="2" y="12" width="12" height="1"/><rect x="2" y="13" width="12" height="1"/></g><g class="px-liquid-hi"><rect x="4" y="11" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/></g><g class="px-wave px-wave-a"><rect x="5" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/></g><g class="px-wave px-wave-b"><rect x="7" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/></g><g class="px-bubble px-b1"><rect x="6" y="13" width="1" height="1"/></g><g class="px-bubble px-b2"><rect x="10" y="12" width="1" height="1"/></g><g class="px-bubble px-b3"><rect x="8" y="13" width="1" height="1"/></g><g class="px-outline"><rect x="5" y="1" width="6" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="1" y="14" width="14" height="1"/></g><g class="px-spark"><rect x="13" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/></g><g class="px-spark px-spark-2"><rect x="2" y="5" width="1" height="1"/></g></svg></span>
-        <div class="lc-brand-text">
-          <h1 class="lc-wordmark">LabControl</h1>
-          <p class="lc-tagline">Gestión de Laboratorio</p>
-        </div>
-      </div>
-      <div class="lc-header-actions">
-        <div class="lc-status" id="lcStatus" data-state="ok" role="status" aria-live="polite" title="Estado de sincronización">
-          <span class="lc-status-ic" aria-hidden="true">
-            <svg class="lc-st lc-st-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5" /></svg>
-            <svg class="lc-st lc-st-saving" viewBox="0 0 16 16"><circle class="trk" cx="8" cy="8" r="5.5" /><path class="arc" d="M8 2.5a5.5 5.5 0 0 1 5.5 5.5" /></svg>
-            <svg class="lc-st lc-st-bars" viewBox="0 0 16 16"><rect x="2.5" y="4" width="2.4" height="8" rx="1.2" /><rect x="6.8" y="4" width="2.4" height="8" rx="1.2" /><rect x="11.1" y="4" width="2.4" height="8" rx="1.2" /></svg>
-            <svg class="lc-st lc-st-saved" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5" /></svg>
-            <svg class="lc-st lc-st-error" viewBox="0 0 16 16"><path d="M8 2.2l6.3 11.3H1.7z" /><path d="M8 6.8v3M8 11.8v.01" /></svg>
-          </span>
-          <span class="lc-status-text" id="lcStatusText">Sincronizado</span>
-          <svg class="lc-ecg" viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h13l2.5-4 4 8 3-6 2 2H40" /></svg>
-          <span class="sync-dot" id="syncDot" hidden></span><span id="syncLabel" hidden>Sincronizado</span>
-        </div>
-        <button id="lcSoundToggle" class="lc-icon-btn lc-sound" type="button" aria-pressed="false" title="Sonidos apagados" aria-label="Activar sonidos">
-          <svg class="ic ic-on"><use href="#i-sound" /></svg><svg class="ic ic-off"><use href="#i-mute" /></svg>
-        </button>
-        <button class="theme-toggle" type="button" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema claro u oscuro">
-          <span class="tt-knob"><svg class="ic tt-sun"><use href="#i-sun" /></svg><svg class="ic tt-moon"><use href="#i-moon" /></svg></span>
-        </button>
-        <span class="sr-only" id="themeLabel">Modo oscuro</span>
-      </div>
-    </div>
-    <div class="max-w-7xl mx-auto lc-tabs-wrap">
-      <nav class="lc-tabs" id="lcTabs" aria-label="Secciones">
-        <button class="nav-tab active" data-tab="errores" onclick="switchTab('errores')"><svg class="ic"><use href="#i-errores" /></svg><span>Errores</span></button>
-        <button class="nav-tab" data-tab="pizarra" onclick="switchTab('pizarra')"><svg class="ic"><use href="#i-pizarra" /></svg><span>Pizarra</span></button>
-        <button class="nav-tab" data-tab="centros" onclick="switchTab('centros')"><svg class="ic"><use href="#i-centros" /></svg><span>Centros</span></button>
-        <!-- Chat oculto por ahora -->
-        <button class="nav-tab" data-tab="chat" onclick="switchTab('chat')" style="display:none;"><svg class="ic"><use href="#i-chat" /></svg><span>Chat</span></button>
-        <button class="nav-tab" data-tab="stats" onclick="switchTab('stats')"><svg class="ic"><use href="#i-stats" /></svg><span>Estadísticas</span></button>
-        <button class="nav-tab" data-tab="admin" onclick="switchTab('admin')"><svg class="ic"><use href="#i-admin" /></svg><span>Admin</span></button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="max-w-7xl mx-auto lc-main">
-
-    <!-- ===== ERRORES ===== -->
-    <section id="panel-errores" class="module-panel active">
-      <div class="glass-card lc-card lc-form-card">
-        <h2 class="lc-card-title"><span class="lc-ic-chip"><svg class="ic"><use href="#i-errores" /></svg></span>Registrar error</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-          <div><label class="lc-label" for="errDia">Día</label>
-            <select id="errDia" class="select-field">
-              <option value="">Seleccionar...</option>
-              <option>Lunes</option>
-              <option>Martes</option>
-              <option>Miércoles</option>
-              <option>Jueves</option>
-              <option>Viernes</option>
-            </select>
-          </div>
-          <div><label class="lc-label" for="errPeticion">N° de petición</label>
-            <input type="text" id="errPeticion" class="input-field lc-num" placeholder="Ej: 123456" inputmode="numeric" onkeydown="if(event.key==='Enter')document.getElementById('errUsuario').focus()" />
-          </div>
-          <div><label class="lc-label" for="errUsuario">Usuario responsable</label>
-            <input type="text" id="errUsuario" class="input-field" placeholder="Nombre o iniciales" maxlength="20" onkeydown="if(event.key==='Enter')document.getElementById('fuzzyAgregar').focus()" />
-          </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-          <div class="lc-exam-box lc-exam-box--ok" id="boxAgregados">
-            <label class="lc-exam-box-title" for="fuzzyAgregar"><svg class="ic"><use href="#i-plus" /></svg>Exámenes agregados</label>
-            <div class="flex gap-2">
-              <div class="fuzzy-wrapper flex-1"><input type="text" class="fuzzy-input" id="fuzzyAgregar"
-                  placeholder="Buscar examen..." autocomplete="off" />
-                <div class="fuzzy-dropdown" id="dropAgregar"></div>
-              </div>
-              <button class="btn btn-success" onclick="addExamFromFuzzy('agregar')"><svg class="ic"><use href="#i-plus" /></svg>Añadir</button>
-            </div>
-            <div id="listaAgregados" class="lc-pill-list"></div>
-          </div>
-          <div class="lc-exam-box lc-exam-box--bad" id="boxEliminados">
-            <label class="lc-exam-box-title" for="fuzzyEliminar"><svg class="ic"><use href="#i-x" /></svg>Exámenes eliminados</label>
-            <div class="flex gap-2">
-              <div class="fuzzy-wrapper flex-1"><input type="text" class="fuzzy-input" id="fuzzyEliminar"
-                  placeholder="Buscar examen..." autocomplete="off" />
-                <div class="fuzzy-dropdown" id="dropEliminar"></div>
-              </div>
-              <button class="btn btn-danger" onclick="addExamFromFuzzy('eliminar')"><svg class="ic"><use href="#i-plus" /></svg>Añadir</button>
-            </div>
-            <div id="listaEliminados" class="lc-pill-list"></div>
-          </div>
-        </div>
-        <button class="btn btn-primary btn-lg w-full justify-center lc-save" id="lcSaveBtn" onclick="submitError()">
-          <span class="lc-save-label"><svg class="ic"><use href="#i-check" /></svg>Guardar registro</span>
-          <span class="lc-save-done" aria-hidden="true"><svg class="ic lc-draw" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1" /></svg>Guardado</span>
-        </button>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 lc-days" id="diasContainer"></div>
-    </section>
-
-    <!-- ===== PIZARRA ===== -->
-    <section id="panel-pizarra" class="module-panel">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-        <div class="glass-card lc-card">
-          <h2 class="lc-card-title"><span class="lc-ic-chip"><svg class="ic"><use href="#i-snow" /></svg></span>Muestras guardadas</h2>
-          <p class="lc-card-sub">Refrigerada (R10) y congelada (C1)</p>
-          <div class="grid grid-cols-3 gap-2 mb-4">
-            <select id="muestraTipo" class="select-field">
-              <option value="REFRIGERADA (R10)">R10</option>
-              <option value="CONGELADA (C1)">C1</option>
-            </select>
-            <input type="text" id="muestraPeticion" class="input-field lc-num" placeholder="Petición" inputmode="numeric" onkeydown="if(event.key==='Enter')handleMuestraEnter()" />
-            <div class="flex gap-2"><select id="muestraExamen" class="select-field flex-1" onkeydown="if(event.key==='Enter')addMuestra()">
-                <option value="">Examen</option>
-              </select><button class="btn btn-primary btn-icon" onclick="addMuestra()" title="Agregar muestra" aria-label="Agregar muestra"><svg class="ic"><use href="#i-plus" /></svg></button></div>
-          </div>
-          <div class="mb-4">
-            <h3 class="lc-subhead lc-subhead--cold"><svg class="ic"><use href="#i-snow" /></svg>R10 · Refrigerada</h3>
-            <div class="lc-table-wrap">
-              <table class="lc-table">
-                <thead>
-                  <tr>
-                    <th>Fecha</th>
-                    <th>Petición</th>
-                    <th>Examen</th>
-                    <th class="text-center">Almacenada</th>
-                    <th class="w-8"></th>
-                  </tr>
-                </thead>
-                <tbody id="tablaR10"></tbody>
-              </table>
-            </div>
-          </div>
-          <div>
-            <h3 class="lc-subhead lc-subhead--frozen"><svg class="ic"><use href="#i-cube" /></svg>C1 · Congelada</h3>
-            <div class="lc-table-wrap">
-              <table class="lc-table">
-                <thead>
-                  <tr>
-                    <th>Fecha</th>
-                    <th>Petición</th>
-                    <th>Examen</th>
-                    <th class="text-center">Almacenada</th>
-                    <th class="w-8"></th>
-                  </tr>
-                </thead>
-                <tbody id="tablaC1"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-        <div class="glass-card lc-card">
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <h2 class="lc-card-title"><span class="lc-ic-chip"><svg class="ic"><use href="#i-list" /></svg></span>Pendientes del día</h2>
-            <div class="flex items-center gap-2">
-              <span id="badgePendientesCount" class="lc-badge" style="display:none;"></span>
-              <button class="btn btn-sm btn-outline-danger" onclick="clearPendientes()" title="Eliminar todos los pendientes del día"><svg class="ic"><use href="#i-trash" /></svg>Limpiar todo</button>
-            </div>
-          </div>
-          <p class="lc-card-sub">Peticiones y exámenes pendientes de procesamiento</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
-            <input type="text" id="pendientePeticion" class="input-field lc-num" placeholder="Petición" inputmode="numeric" onkeydown="if(event.key==='Enter')handlePendienteEnter()" />
-            <div class="flex gap-2">
-              <div class="fuzzy-wrapper flex-1 min-w-0">
-                <input type="text" class="fuzzy-input" id="pendienteExamen"
-                  placeholder="Buscar examen..." autocomplete="off" />
-                <div class="fuzzy-dropdown" id="dropPendiente"></div>
-              </div>
-              <button class="btn btn-outline" type="button" onclick="addPendienteExamenPill()" title="Añadir otro examen a esta petición"><svg class="ic"><use href="#i-plus" /></svg>Examen</button>
-            </div>
-          </div>
-          <div id="listaPendienteExamenes" class="lc-pill-list mb-2"></div>
-          <div class="flex gap-2 mb-4">
-            <input type="text" id="pendienteComentario" class="input-field flex-1" placeholder="Comentario adicional (opcional)" onkeydown="if(event.key==='Enter')addPendiente()" />
-            <button class="btn btn-primary" onclick="addPendiente()"><svg class="ic"><use href="#i-plus" /></svg>Agregar</button>
-          </div>
-          <div class="lc-table-wrap overflow-x-auto">
-            <table class="lc-table">
-              <thead>
-                <tr>
-                  <th>Fecha</th>
-                  <th>Petición</th>
-                  <th>Examen</th>
-                  <th>Comentario</th>
-                  <th class="text-center">Procesada</th>
-                  <th class="w-8"></th>
-                </tr>
-              </thead>
-              <tbody id="tablaPendientes"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
-        <div class="glass-card lc-card">
-          <h2 class="lc-card-title"><span class="lc-ic-chip"><svg class="ic"><use href="#i-curve" /></svg></span>Curvas (glucosa / insulina)</h2>
-          <p class="lc-card-sub">Registro y validación</p>
-          <div class="flex gap-2 mb-4"><input type="text" id="curvaPeticion" class="input-field lc-num"
-              placeholder="N° Petición" inputmode="numeric" onkeydown="if(event.key==='Enter')addCurva()" /><button class="btn btn-primary" onclick="addCurva()"><svg class="ic"><use href="#i-plus" /></svg>Agregar</button>
-          </div>
-          <div class="lc-table-wrap">
-            <table class="lc-table">
-              <thead>
-                <tr>
-                  <th>Fecha</th>
-                  <th>Petición</th>
-                  <th class="text-center">Validada</th>
-                  <th class="w-8"></th>
-                </tr>
-              </thead>
-              <tbody id="tablaCurvas"></tbody>
-            </table>
-          </div>
-        </div>
-        <div class="glass-card lc-card">
-          <h2 class="lc-card-title"><span class="lc-ic-chip lc-ic-chip--bad"><svg class="ic"><use href="#i-siren" /></svg></span>Pacientes urgentes</h2>
-          <p class="lc-card-sub">Control de urgentes</p>
-          <div class="flex gap-2 mb-4"><input type="text" id="urgentePeticion" class="input-field lc-num"
-              placeholder="N° Petición" inputmode="numeric" onkeydown="if(event.key==='Enter')addUrgente()" /><button class="btn btn-danger" onclick="addUrgente()"><svg class="ic"><use href="#i-plus" /></svg>Agregar</button></div>
-          <div class="lc-table-wrap">
-            <table class="lc-table">
-              <thead>
-                <tr>
-                  <th>Fecha</th>
-                  <th>Petición</th>
-                  <th class="text-center">Validada</th>
-                  <th class="w-8"></th>
-                </tr>
-              </thead>
-              <tbody id="tablaUrgentes"></tbody>
-            </table>
-          </div>
-        </div>
-        <div class="glass-card lc-card md:col-span-2 lg:col-span-1">
-          <h2 class="lc-card-title"><span class="lc-ic-chip"><svg class="ic"><use href="#i-pin" /></svg></span>Recordatorios</h2>
-          <p class="lc-card-sub">Notas compartidas</p>
-          <div class="flex gap-2 mb-4"><input type="text" id="recordatorioTexto" class="input-field"
-              placeholder="Escribe una nota..." onkeydown="if(event.key==='Enter')addRecordatorio()" /><button class="btn btn-primary" onclick="addRecordatorio()"><svg class="ic"><use href="#i-plus" /></svg>Añadir</button></div>
-          <div id="listaRecordatorios" class="space-y-2"></div>
-        </div>
-      </div>
-      <div class="lc-section-head">
-        <h2 class="lc-card-title"><span class="lc-ic-chip"><svg class="ic"><use href="#i-grid" /></svg></span>Cuadrantes personalizados</h2>
-        <button class="btn btn-sm btn-outline" onclick="crearCuadrante()"><svg class="ic"><use href="#i-plus" /></svg>Nuevo</button>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="customContainer">
-        <div class="glass-card lc-add-card" onclick="crearCuadrante()">
-          <p><svg class="ic"><use href="#i-plus" /></svg>Crear cuadrante</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="panel-centros" class="module-panel">
-      <div class="glass-card lc-card">
-        <div class="flex items-center justify-between gap-2 flex-wrap mb-4">
-          <div class="flex items-center gap-2.5 flex-wrap">
-            <h2 class="lc-card-title mb-0"><span class="lc-ic-chip"><svg class="ic"><use href="#i-centros" /></svg></span>Estado de validación por centros</h2>
-            <span class="lc-live-badge" title="Sincronización automática en tiempo real activa (cada 3,5 s)"><span class="lc-live-dot"></span>En vivo</span>
-          </div>
-          <button class="btn btn-sm btn-outline-danger" onclick="resetCentros()"><svg class="ic"><use href="#i-refresh" /></svg>Reiniciar centros</button>
-        </div>
-        <div class="overflow-x-auto lc-table-wrap">
-          <table class="lc-table lc-table--centros">
-            <thead>
-              <tr>
-                <th>Centro</th>
-                <th class="text-center">Estado</th>
-                <th class="text-center">Pdte Rev</th>
-                <th class="text-center">Pdte Val</th>
-                <th class="text-center">Rev Hasta</th>
-                <th class="text-center">Responsable</th>
-              </tr>
-            </thead>
-            <tbody id="tablaCentros"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== CHAT ===== -->
-    <section id="panel-chat" class="module-panel">
-      <div class="glass-card overflow-hidden" style="max-width:640px;margin:0 auto;">
-        <div class="lc-card" style="border-bottom:1px solid var(--border);">
-          <h2 class="lc-card-title"><span class="lc-ic-chip"><svg class="ic"><use href="#i-chat" /></svg></span>Chat del laboratorio</h2>
-          <p class="lc-card-sub">Los mensajes se sincronizan con Google Sheets</p>
-        </div>
-        <div class="chat-container">
-          <div class="chat-messages" id="chatMessages"></div>
-          <div class="p-3 flex gap-2" style="border-top:1px solid var(--border);">
-            <input type="text" id="chatNickInput" class="input-field" placeholder="Tu nombre" maxlength="15"
-              style="width:110px;" />
-            <input type="text" id="chatMsgInput" class="input-field flex-1" placeholder="Escribe un mensaje..."
-              onkeydown="if(event.key==='Enter')sendChat()" />
-            <button class="btn btn-primary" onclick="sendChat()">Enviar</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== ESTADÍSTICAS ===== -->
-    <section id="panel-stats" class="module-panel">
-      <div class="glass-card lc-card">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-5">
-          <h2 class="lc-card-title mb-0"><span class="lc-ic-chip"><svg class="ic"><use href="#i-stats" /></svg></span>Estadísticas de errores</h2>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="lc-label mb-0" for="statsRangeSelect">Rango</label>
-            <select id="statsRangeSelect" class="select-field" style="width: auto;" onchange="changeStatsRange()">
-              <option value="actual">Semana actual</option>
-              <option value="4semanas">Últimas 4 semanas</option>
-              <option value="12semanas">Últimas 12 semanas</option>
-              <option value="todo">Todo el histórico</option>
-              <option value="personalizado">Rango personalizado</option>
-            </select>
-            <div id="statsCustomRange" class="lc-stats-dates" style="display:none;">
-              <label class="lc-label mb-0" for="statsDateFrom">Desde</label>
-              <input type="date" id="statsDateFrom" class="input-field lc-date-input" onchange="applyCustomStatsRange()" aria-label="Fecha desde" />
-              <label class="lc-label mb-0" for="statsDateTo">Hasta</label>
-              <input type="date" id="statsDateTo" class="input-field lc-date-input" onchange="applyCustomStatsRange()" aria-label="Fecha hasta" />
-            </div>
-            <button type="button" class="btn btn-outline" onclick="exportarEstadisticasCSV()" title="Descargar reporte estadístico del rango seleccionado">
-              <svg class="ic"><use href="#i-download" /></svg><span>Exportar CSV</span>
-            </button>
-          </div>
-        </div>
-        <div class="grid grid-cols-3 gap-3 mb-5">
-          <div class="stat-card lc-stat lc-stat--total">
-            <div class="stat-number" id="statTotal">0</div>
-            <div class="stat-label">Total errores</div>
-          </div>
-          <div class="stat-card lc-stat lc-stat--ok">
-            <div class="stat-number" id="statAgregados">0</div>
-            <div class="stat-label">Agregados</div>
-          </div>
-          <div class="stat-card lc-stat lc-stat--bad">
-            <div class="stat-number" id="statEliminados">0</div>
-            <div class="stat-label">Eliminados</div>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="lc-subcard">
-            <h3 class="lc-subcard-title"><svg class="ic"><use href="#i-errores" /></svg>Usuarios con más errores</h3>
-            <div id="statsTopUsuarios" class="lc-bars"></div>
-          </div>
-          <div class="lc-subcard">
-            <h3 class="lc-subcard-title lc-tone-ok"><svg class="ic"><use href="#i-plus" /></svg>Exámenes más agregados</h3>
-            <div id="statsTopExAgregados" class="lc-bars"></div>
-          </div>
-          <div class="lc-subcard">
-            <h3 class="lc-subcard-title lc-tone-bad"><svg class="ic"><use href="#i-x" /></svg>Exámenes más eliminados</h3>
-            <div id="statsTopExEliminados" class="lc-bars"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== ADMIN ===== -->
-    <section id="panel-admin" class="module-panel">
-      <div class="glass-card lc-card max-w-xl mx-auto">
-        <h2 class="lc-card-title"><span class="lc-ic-chip"><svg class="ic"><use href="#i-admin" /></svg></span>Administración</h2>
-        <p class="lc-card-sub">Acciones exclusivas para administradores.</p>
-        <div class="lc-zone lc-zone--bad mb-3">
-          <h3 class="lc-subcard-title lc-tone-bad"><svg class="ic"><use href="#i-lock" /></svg>Cierre semanal</h3>
-          <p class="lc-card-sub">Exporta, envía correo y limpia.</p>
-          <div class="mb-3"><input type="password" id="adminPass" class="input-field" placeholder="Contraseña" aria-label="Contraseña de administrador" />
-          </div>
-          <button class="btn btn-danger w-full justify-center" onclick="cerrarSemana()"><svg class="ic"><use href="#i-lock" /></svg>Cerrar semana</button>
-        </div>
-        <div class="lc-zone">
-          <h3 class="lc-subcard-title"><svg class="ic"><use href="#i-download" /></svg>Descarga manual</h3>
-          <button class="btn btn-outline w-full justify-center" onclick="descargarCSVLocal()"><svg class="ic"><use href="#i-download" /></svg>Descargar CSV</button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <div id="alertBar" class="alert-bar" role="alert"></div>
-  <div id="toast" class="toast" aria-hidden="true"></div>
-  <div id="lcToasts" class="lc-toasts" aria-live="polite"></div>
-  <div id="loadingOverlay" class="loading-overlay" style="display:none;">
-    <div class="lc-loading-box">
-      <span class="px-logo lc-loading-logo" data-state="working"><svg class="px-flask" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><g class="px-glass"><rect x="7" y="2" width="2" height="1"/><rect x="7" y="3" width="2" height="1"/><rect x="7" y="4" width="2" height="1"/><rect x="7" y="5" width="2" height="1"/><rect x="6" y="6" width="4" height="1"/><rect x="5" y="7" width="6" height="1"/><rect x="4" y="8" width="8" height="1"/></g><g class="px-shine"><rect x="7" y="2" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/></g><g class="px-liquid"><rect x="4" y="9" width="8" height="1"/><rect x="3" y="10" width="10" height="1"/><rect x="3" y="11" width="10" height="1"/><rect x="2" y="12" width="12" height="1"/><rect x="2" y="13" width="12" height="1"/></g><g class="px-liquid-hi"><rect x="4" y="11" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="3" y="13" width="1" height="1"/></g><g class="px-wave px-wave-a"><rect x="5" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/></g><g class="px-wave px-wave-b"><rect x="7" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/></g><g class="px-bubble px-b1"><rect x="6" y="13" width="1" height="1"/></g><g class="px-bubble px-b2"><rect x="10" y="12" width="1" height="1"/></g><g class="px-bubble px-b3"><rect x="8" y="13" width="1" height="1"/></g><g class="px-outline"><rect x="5" y="1" width="6" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="12" y="8" width="1" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="13" y="10" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="13" y="11" width="1" height="1"/><rect x="1" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="1" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="1" y="14" width="14" height="1"/></g><g class="px-spark"><rect x="13" y="1" width="1" height="1"/><rect x="12" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/></g><g class="px-spark px-spark-2"><rect x="2" y="5" width="1" height="1"/></g></svg></span>
-      <p id="loadingText">Cargando...</p>
-    </div>
-  </div>
-  <div id="confirmModal" class="modal-backdrop" style="display:none;">
-    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-      <div class="lc-modal-head"><span class="lc-ic-chip lc-ic-chip--bad"><svg class="ic"><use href="#i-alert" /></svg></span>
-        <h3 id="confirmTitle">Confirmar</h3>
-      </div>
-      <p class="lc-modal-msg" id="confirmMsg"></p>
-      <div class="flex gap-2 justify-end"><button class="btn btn-ghost"
-          onclick="closeConfirm()">Cancelar</button><button class="btn btn-danger"
-          onclick="executeConfirm()">Confirmar</button></div>
-    </div>
-  </div>
-
-  <script src="app.js?v=20261118"></script>
-  <script src="ui/ui-hooks.js?v=20261118"></script>
 </body>
-
 </html>
